@@ -1,906 +1,412 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title id="pageTitle">Claim Rewards & Unlock Deals</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHN Deals — Unlock Your $100–$250 Shein Haul Credit</title>
+  <meta name="description" content="Complete 2–3 quick partner app trials to claim your $100–$250 Shein Haul shopping code." />
+  <link rel="canonical" href="https://shndeals.us/" />
+  <meta property="og:title" content="Unlock Your $100–$250 Shein Haul Credit" />
+  <meta property="og:description" content="Complete 2–3 quick partner app trials to claim your shopping code. Takes ~10 mins." />
+  <meta property="og:url" content="https://shndeals.us/" />
+  <meta property="og:type" content="website" />
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-<style id="themeStyles">
-  :root {
-    --bg: #000000;
-    --card: #141414;
-    --ink: #ffffff;
-    --body: #e5e5e5;
-    --line: #222222;
-    --shadow: 0 10px 30px rgba(0,0,0,0.8);
-
-    --accent: #E50914; /* Netflix Red */
-    --accent-hover: #b81d24;
-    --accent-contrast: #ffffff;
-    --grey-light: #1f1f1f;
-    --grey-dark: #aaaaaa;
-    --border-oval: 6px;
-    --cta-grad: linear-gradient(180deg, #E50914 0%, #B81D24 100%);
-    
-    --badge-bg: #1f1f1f;
-    --badge-text: #ffffff;
-    --toast-bg: #1f1f1f;
-    --toast-text: #ffffff;
-    --payout-bg: rgba(229, 9, 20, 0.15);
-    --payout-color: #ff333d;
-    --payout-border: rgba(229, 9, 20, 0.4);
-  }
-
-  /* Shein Specific Theme Overrides (US/UK/AU/CA/NP) */
-  body.theme-shein {
-    --bg: #f8f8f8;
-    --card: #ffffff;
-    --ink: #000000;
-    --body: #1a1a1a;
-    --line: #ededed;
-    --shadow: 0 8px 24px rgba(0,0,0,0.06);
-
-    --accent: #000000;
-    --accent-hover: #222222;
-    --accent-contrast: #ffffff;
-    --grey-light: #f4f4f4;
-    --grey-dark: #444444;
-    --border-oval: 50px;
-    --cta-grad: #000000;
-    
-    --badge-bg: #000000;
-    --badge-text: #ffffff;
-    --toast-bg: #000000;
-    --toast-text: #ffffff;
-    --payout-bg: rgba(0, 200, 83, 0.12);
-    --payout-color: #00a843;
-    --payout-border: rgba(0, 200, 83, 0.25);
-  }
-
-  /* TesterHeld CPI (DE/CH/AT) — same Teststar family, slightly darker */
-  body.theme-testerheld {
-    --bg: #05070B;
-    --card: #121218;
-  }
-
-  /* Teststar CPI Theme Overrides (EU/Nordics) */
-  body.theme-teststar {
-    --bg: #0b071e;
-    --card: #150d36;
-    --ink: #ffffff;
-    --body: #e4e0ff;
-    --line: #2a1b63;
-    --shadow: 0 10px 30px rgba(127, 81, 255, 0.22);
-
-    --accent: #7f51ff;
-    --accent-hover: #6934ff;
-    --accent-contrast: #ffffff;
-    --grey-light: #1f144d;
-    --grey-dark: #b8acff;
-    --border-oval: 50px;
-    --cta-grad: linear-gradient(90deg, #7f51ff 0%, #9b72ff 100%);
-    
-    --badge-bg: #1f144d;
-    --badge-text: #ffffff;
-    --toast-bg: #1f144d;
-    --toast-text: #ffffff;
-    --payout-bg: rgba(0, 230, 118, 0.15);
-    --payout-color: #00e676;
-    --payout-border: rgba(0, 230, 118, 0.3);
-  }
-
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;
-    font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
-    background:var(--bg); color:var(--body); line-height:1.5;
-    -webkit-font-smoothing: antialiased;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-  body.loaded { opacity: 1; }
-  .wrap{max-width:550px;margin:0 auto;padding:16px}
-
-  /* HEADER / HERO */
-  header{
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-    padding: 24px 16px;
-    text-align: center;
-  }
-  h1{margin:0 0 16px;color:var(--ink);font-size:22px;font-weight:800;letter-spacing:0.3px;text-transform:uppercase}
-
-  /* TIMER */
-  .timer{
-    display:inline-flex;align-items:center;gap:8px;
-    background:var(--grey-light);
-    color:var(--ink) !important;
-    border: 1px solid var(--line);
-    padding:8px 18px;border-radius:50px;
-    font-weight:700;font-size:11px;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-  }
-  .timer .tag{
-    background:var(--accent);
-    padding:3px 10px;
-    border-radius:50px;
-    color:var(--accent-contrast) !important;
-    font-size:11px;
-  }
-
-  /* OFFER CARD */
-  .offer{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:16px;
-    box-shadow:var(--shadow);
-    padding:20px;
-    display:grid;
-    grid-template-columns:70px 1fr;
-    gap:16px; align-items:center;
-    margin:16px 0;
-    opacity:0; transform:translateY(12px);
-  }
-  .offer.reveal{ opacity:1; transform:translateY(0); transition:opacity .45s ease, transform .45s ease; }
-
-  /* LOGO CONTAINER */
-  .logo-container {
-    width:70px;
-    height:70px;
-    border-radius:12px;
-    background: linear-gradient(135deg, #E50914 0%, #8C060D 100%);
-    color:#ffffff;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap: 2px;
-    font-weight:800;
-    font-size:10px;
-    letter-spacing:0.8px;
-    border:1px solid var(--line);
-    box-shadow: 0 4px 16px rgba(229, 9, 20, 0.4);
-    text-align: center;
-  }
-  body.theme-shein .logo-container {
-    background: #000000;
-    border-radius: 18px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    font-size: 12px;
-  }
-  body.theme-teststar .logo-container {
-    background: linear-gradient(135deg, #7f51ff 0%, #4f22e2 100%);
-    border-radius: 18px;
-    box-shadow: 0 4px 16px rgba(127, 81, 255, 0.4);
-    font-size: 10px;
-  }
-  .logo-container svg { width: 28px; height: 28px; fill: #ffffff; }
-
-  .title{margin:0;color:var(--ink);font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:0.3px}
-  .blurb{margin:6px 0 0;font-size:14px;font-weight:500;color:var(--body)}
-
-  /* CTA Button */
-  .cta{
-    grid-column:1/-1;margin-top:12px;
-    display:block;width:100%;text-align:center;text-decoration:none;
-    border:0;border-radius:var(--border-oval);padding:16px 18px;
-    font-weight:800;cursor:pointer;color:var(--accent-contrast);
-    background:var(--cta-grad);
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    font-size: 14px;
-    transition: transform .2s ease, box-shadow .2s ease;
-    animation: premiumCTAForce 2.4s ease-in-out infinite;
-  }
-  .cta:hover{ transform:scale(1.03) !important;}
-  .cta:active{transform:scale(0.98) !important;}
-  
-  @keyframes premiumCTAForce {
-    0% { transform: scale(1); box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3); }
-    50% { transform: scale(1.03); box-shadow: 0 12px 24px rgba(229, 9, 20, 0.6); }
-    100% { transform: scale(1); box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3); }
-  }
-
-  /* HOW IT WORKS */
-  .how{
-    background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
-    padding:20px;margin:16px 0;
-  }
-  .how h2{margin:0 0 16px;text-align:center;color:var(--ink);font-size:18px;font-weight:800;text-transform:uppercase;letter-spacing:0.3px}
-  .steps{display:grid;gap:12px}
-  .step{background:var(--grey-light);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;gap:12px;align-items:flex-start}
-  .ico{flex:0 0 auto;width:32px;height:32px;border-radius:8px;background:#000000;border:1px solid var(--line);display:grid;place-items:center;font-size:14px}
-  body.theme-shein .ico { background: #ffffff; border-radius: 10px; }
-  body.theme-teststar .ico { background: #130a30; border-radius: 10px; }
-  .step h3{margin:0 0 4px;font-size:14px;color:var(--ink);font-weight:700}
-  .step p{margin:0;font-size:13px;color:var(--grey-dark)}
-
-  /* VALUE BADGE / REWARD STRUCTURE */
-  .value-badge {
-    background: var(--grey-light);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 16px;
-    margin-top: 14px;
-  }
-  .value-badge-title {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--ink);
-    margin-bottom: 8px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-  .value-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .value-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    color: var(--body);
-    padding-bottom: 4px;
-    border-bottom: 1px dashed var(--line);
-  }
-  .value-row:last-child { border-bottom: none; padding-bottom: 0; }
-  .value-row strong { color: var(--payout-color); font-weight: 700; }
-
-  /* PROOF SECTION */
-  .proof{
-    background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
-    padding:20px;margin:16px 0;
-  }
-  .proof h2{margin:0 0 6px;text-align:center;color:var(--ink);font-size:18px;font-weight:800;text-transform:uppercase;letter-spacing:0.3px}
-  .ticker-hint { text-align: center; font-size: 11px; color: var(--grey-dark); margin-bottom: 14px; }
-
-  /* INFINITE TICKER ENGINE */
-  .vouch-ticker-viewport {
-    height: 340px;
-    overflow: hidden;
-    position: relative;
-    border-radius: 12px;
-    mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
-    user-select: none;
-    cursor: pointer;
-  }
-  
-  .vouch-ticker-track {
-    display: flex;
-    flex-direction: column;
-    will-change: transform;
-    animation: scrollContinuous 55s linear infinite;
-  }
-  .vouch-ticker-track.paused {
-    animation-play-state: paused !important;
-  }
-
-  @keyframes scrollContinuous {
-    0% { transform: translateY(0); }
-    100% { transform: translateY(-50%); }
-  }
-
-  .vouch-group { display: flex; flex-direction: column; gap: 12px; padding-bottom: 12px; }
-  .vouch-card { background: var(--grey-light); border: 1px solid var(--line); border-radius: 12px; padding: 14px; flex-shrink: 0; }
-  .vouch-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-  .vouch-user { font-weight: 700; font-size: 13px; color: var(--ink) !important; }
-  .vouch-payout {
-    background: var(--payout-bg); color: var(--payout-color) !important;
-    border: 1px solid var(--payout-border); font-weight: 800; font-size: 12px;
-    padding: 3px 10px; border-radius: 20px;
-  }
-  .vouch-text { font-size: 13px; color: var(--body) !important; margin: 0 0 8px; line-height: 1.4; }
-  .vouch-meta { display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
-  .vouch-tag { font-weight: 600; color: var(--accent); display: inline-flex; align-items: center; gap: 4px; }
-  .vouch-time { font-weight: 600; color: var(--grey-dark); opacity: 0.85; }
-
-  /* FAQ */
-  .faq{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px;margin:16px 0}
-  .faq h2{margin:0 0 16px;text-align:center;color:var(--ink);font-size:18px;font-weight:800;text-transform:uppercase;letter-spacing:0.3px}
-  details{background:var(--grey-light);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
-  summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--ink);position:relative;padding-right:20px;list-style:none}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:'+';position:absolute;right:6px;top:0;font-weight:700;font-size:16px;color:var(--accent)}
-  details[open] summary::after{content:'−'}
-  
-  .details-content {margin-top: 10px;border-top: 1px solid var(--line);padding-top: 10px}
-  .details-ans-main {display: block;font-size: 14px;color: var(--ink);font-weight: 700;line-height: 1.4;margin-bottom: 6px}
-  .details-ans-sub {display: block;font-size: 13px;color: var(--grey-dark);line-height: 1.5}
-
-  .rating{text-align:center;font-weight:700;color:var(--ink);margin:24px 0 8px;font-size:13px;letter-spacing:0.2px}
-  .foot{font-size:11px;color:var(--grey-dark);text-align:center;margin:16px 0;letter-spacing:0.5px}
-
-  /* SHEIN PAYOUT TABLE — hidden unless theme-shein (US/UK/CA/AU/NP) */
-  .shein-payout-card { display: none; }
-  body.theme-shein .shein-payout-card {
-    display: block;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-    padding: 20px;
-    margin: 16px 0;
-  }
-  body.theme-shein .shein-payout-card h2 {
-    margin: 0 0 6px;
-    text-align: center;
-    color: var(--ink);
-    font-size: 18px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-  }
-  body.theme-shein .shein-payout-sub {
-    margin: 0 0 14px;
-    text-align: center;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--grey-dark);
-  }
-  body.theme-shein .shein-tier-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    overflow: hidden;
-    border-radius: 14px;
-    border: 1px solid var(--line);
-    background: #ffffff;
-  }
-  body.theme-shein .shein-tier-table th,
-  body.theme-shein .shein-tier-table td {
-    padding: 9px 12px;
-    font-size: 12px;
-    text-align: center;
-  }
-  body.theme-shein .shein-tier-table th {
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink);
-    background: var(--grey-light);
-  }
-  body.theme-shein .shein-tier-table th:first-child,
-  body.theme-shein .shein-tier-table td:first-child {
-    border-right: 1px solid var(--line);
-  }
-  body.theme-shein .shein-tier-table td {
-    font-weight: 700;
-    color: var(--ink);
-    border-top: 1px solid var(--line);
-    background: #ffffff;
-  }
-  body.theme-shein .shein-tier-table td:last-child {
-    color: var(--payout-color);
-    background: var(--payout-bg);
-  }
-  body.theme-shein .shein-tier-table tr.is-top td {
-    background: rgba(0, 168, 67, 0.10);
-    color: var(--ink);
-  }
-  body.theme-shein .shein-tier-table tr.is-top td:last-child {
-    color: var(--payout-color);
-    font-weight: 800;
-    background: rgba(0, 168, 67, 0.10);
-  }
-  body.theme-shein #promoValueBox { display: none; }
-
-  /* MODAL */
-  .modal-overlay {
-    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(6px);
-    z-index: 1000; display: flex; align-items: center; justify-content: center;
-    padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
-  }
-  .modal-overlay.show { opacity: 1; pointer-events: auto; }
-  .modal {
-    background: #141414; border: 1px solid var(--line); border-radius: 16px;
-    padding: 28px 20px; max-width: 420px; width: 100%; text-align: center;
-    box-shadow: 0 16px 40px rgba(0,0,0,0.8); transform: scale(0.9); transition: transform 0.3s ease;
-  }
-  body.theme-shein .modal { background: #ffffff; border-color: #ededed; }
-  body.theme-teststar .modal { background: #150d36; border-color: #2a1b63; }
-  .modal-overlay.show .modal { transform: scale(1); }
-  .modal-badge {
-    display: inline-block; background: rgba(229, 9, 20, 0.2); color: #ff333d;
-    border: 1px solid rgba(229, 9, 20, 0.4); font-size: 11px; font-weight: 800;
-    padding: 5px 14px; border-radius: 20px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
-  }
-  body.theme-teststar .modal-badge { background: rgba(127, 81, 255, 0.2); color: #9b72ff; border-color: rgba(127, 81, 255, 0.4); }
-  .modal-title { color: #ffffff; font-size: 19px; font-weight: 800; text-transform: uppercase; margin: 0 0 12px; }
-  body.theme-shein .modal-title { color: #000000; }
-  .modal-text { font-size: 14px; color: #cccccc; line-height: 1.5; margin-bottom: 22px; text-align: left; }
-  body.theme-shein .modal-text { color: #333333; }
-  body.theme-shein .modal-text strong { color: #000000; }
-  .modal-btn {
-    display: inline-block; width: 100%; padding: 15px; background: var(--accent); color: #ffffff;
-    border: none; border-radius: var(--border-oval); font-size: 14px; font-weight: 800; text-transform: uppercase; cursor: pointer;
-  }
-</style>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            cream: '#f8f5ec',
+            'pink-soft': '#efc9c2',
+            'pink-border': '#e6bfb8',
+            blush: '#f4dfda',
+            ink: '#0e0e0e',
+            muted: '#5a5751',
+            gold: '#dfb253',
+            verified: '#38a169',
+            divider: '#dfd8ca',
+          },
+          boxShadow: {
+            card: '0 10px 28px rgba(20, 16, 10, 0.06)',
+            ticket: '0 14px 32px rgba(0, 0, 0, 0.14)',
+          }
+        }
+      }
+    }
+  </script>
 </head>
-<body>
+<body class="font-sans bg-cream text-ink antialiased leading-[1.45] border-b-[14px] border-pink-soft min-h-screen selection:bg-pink-soft selection:text-ink">
 
-  <!-- GEO MODAL -->
-  <div class="modal-overlay" id="geoModal">
-    <div class="modal">
-      <div class="modal-badge" id="modalBadge">Region Update 📍</div>
-      <div class="modal-title" id="modalTitle">Notice</div>
-      <div class="modal-text" id="modalText">Loading offer details...</div>
-      <button class="modal-btn" onclick="closeGeoModal()">Continue & Claim Cash</button>
+  <!-- Main Mobile-First Container -->
+  <main class="w-full max-w-[440px] mx-auto px-[22px] pt-[44px] pb-[72px]">
+
+    <!-- Hero Section -->
+    <section class="text-center mb-[52px]">
+      <!-- Top Pill Badge -->
+      <div class="flex justify-center mb-[30px]">
+        <span id="geo-badge" class="inline-flex items-center gap-1.5 bg-pink-soft text-ink text-[14px] font-semibold px-[20px] py-[8px] rounded-full tracking-[-0.01em] transition-all duration-200">
+          US Members Only • Updated Today
+        </span>
+      </div>
+
+      <!-- Black Ticket Card with Diagonal Glossy Split & Pink Side Notches -->
+      <div
+        class="relative w-full max-w-[300px] mx-auto mb-[36px] aspect-[1.58/1] rounded-[16px] flex flex-col items-center justify-center text-center shadow-ticket overflow-hidden p-[20px] select-none"
+        style="background: linear-gradient(115deg, #1b1b1b 0%, #161616 52%, #050505 52.3%, #000000 100%);"
+        aria-label="$100 to $250 Shein Haul Credit"
+      >
+        <!-- Left Semi-Circle Notch -->
+        <span class="absolute top-1/2 -translate-y-1/2 -left-[17px] w-[30px] h-[36px] bg-pink-soft rounded-full pointer-events-none" aria-hidden="true"></span>
+        <!-- Right Semi-Circle Notch -->
+        <span class="absolute top-1/2 -translate-y-1/2 -right-[17px] w-[30px] h-[36px] bg-pink-soft rounded-full pointer-events-none" aria-hidden="true"></span>
+
+        <div class="text-[32px] font-bold text-blush tracking-[-0.02em] leading-[1.15]">
+          $100 – $250
+        </div>
+        <div class="mt-[6px] text-[14px] font-semibold text-blush tracking-[0.04em] uppercase">
+          SHEIN HAUL CREDIT
+        </div>
+      </div>
+
+      <!-- Hero Headline & Subtext -->
+      <h1 class="text-[31px] font-extrabold tracking-[-0.03em] leading-[1.18] mb-[16px]">
+        Unlock Your $100–$250<br />Shein Haul Credit
+      </h1>
+      <p class="text-[17px] text-[#1c1b19] max-w-[340px] mx-auto mb-[30px] font-normal">
+        Complete 2–3 quick partner app trials to claim your shopping code.
+      </p>
+
+      <!-- Primary CTA Button -->
+      <a
+        href="https://your-us-uk-ca-au-link.com"
+        class="geo-link inline-flex items-center justify-center gap-2 w-full bg-black text-white no-underline text-[18px] font-bold py-[20px] px-[28px] rounded-full cursor-pointer transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 active:scale-[0.98]"
+      >
+        Claim Haul Credit &rarr;
+      </a>
+      <div class="mt-[14px] text-[14px] text-muted font-medium">
+        Takes ~10 mins • No credit card needed
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="mb-[48px]">
+      <h2 class="text-center text-[27px] font-extrabold tracking-[-0.025em] mb-[22px]">
+        How It Works
+      </h2>
+      <div class="flex flex-col gap-[16px]">
+        <div class="bg-white rounded-[20px] py-[24px] px-[22px] text-center shadow-card">
+          <h3 class="text-[21px] font-bold tracking-[-0.02em] mb-[6px]">1. Enter Your Email</h3>
+          <p class="text-[15.5px] text-[#262523] max-w-[260px] mx-auto">
+            Lock in your haul reward spot in 30 seconds
+          </p>
+        </div>
+
+        <div class="bg-white rounded-[20px] py-[24px] px-[22px] text-center shadow-card">
+          <h3 class="text-[21px] font-bold tracking-[-0.02em] mb-[6px]">2. Try 2–3 Quick Apps</h3>
+          <p class="text-[15.5px] text-[#262523] max-w-[260px] mx-auto">
+            Complete fast partner app deals on your phone
+          </p>
+        </div>
+
+        <div class="bg-white rounded-[20px] py-[24px] px-[22px] text-center shadow-card">
+          <h3 class="text-[21px] font-bold tracking-[-0.02em] mb-[6px]">3. Get Your Haul Code</h3>
+          <p class="text-[15.5px] text-[#262523] max-w-[260px] mx-auto">
+            Delivered straight to your inbox once verified
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pick Your Tier Section -->
+    <section class="mb-[48px]">
+      <h2 class="text-center text-[27px] font-extrabold tracking-[-0.025em] mb-[22px]">
+        Pick Your Tier
+      </h2>
+      <div class="grid grid-cols-2 gap-[14px]">
+        <button
+          type="button"
+          data-tier="$100 Credit"
+          class="tier-card bg-white rounded-[18px] py-[24px] px-[12px] text-center shadow-card border-[3px] border-transparent cursor-pointer transition-all duration-200 hover:-translate-y-0.5 focus:outline-none"
+        >
+          <h3 class="text-[20px] font-extrabold tracking-[-0.02em] mb-[8px]">$100 Credit</h3>
+          <p class="text-[13px] text-[#262523] leading-[1.4]">2 Quick Deals • Fastest</p>
+        </button>
+
+        <button
+          type="button"
+          data-tier="$250 Credit"
+          class="tier-card active bg-white rounded-[18px] py-[24px] px-[12px] text-center shadow-card border-[3px] border-pink-border cursor-pointer transition-all duration-200 hover:-translate-y-0.5 focus:outline-none"
+        >
+          <h3 class="text-[20px] font-extrabold tracking-[-0.02em] mb-[8px]">$250 Credit</h3>
+          <p class="text-[13px] text-[#262523] leading-[1.4]">5 Quick Deals •<br />Most Popular</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- Recent Claims Section -->
+    <section class="mb-[48px]">
+      <h2 class="text-center text-[27px] font-extrabold tracking-[-0.025em] mb-[22px]">
+        Recent Claims
+      </h2>
+      <div class="flex flex-col gap-[16px]">
+        <!-- Review 1 -->
+        <article class="bg-white rounded-[20px] py-[22px] px-[20px] shadow-card">
+          <div class="flex items-center justify-between gap-2 mb-[10px]">
+            <div class="inline-flex items-center gap-[6px] text-[16px] font-bold">
+              Maya R. • Verified
+              <span class="w-[18px] h-[18px] inline-flex items-center justify-center bg-verified text-white rounded-full text-[11px] font-extrabold" aria-label="Verified">✓</span>
+            </div>
+            <div class="text-gold text-[15px] tracking-[1px] whitespace-nowrap" aria-label="5 out of 5 stars">★★★★★</div>
+          </div>
+          <p class="text-[15px] text-[#1f1e1c] leading-[1.45]">
+            “Thought it was fake tbh lol but I did 2 quick game apps and got my $100 code the next day”
+          </p>
+        </article>
+
+        <!-- Review 2 -->
+        <article class="bg-white rounded-[20px] py-[22px] px-[20px] shadow-card">
+          <div class="flex items-center justify-between gap-2 mb-[10px]">
+            <div class="inline-flex items-center gap-[6px] text-[16px] font-bold">
+              Chloe T. • Verified
+              <span class="w-[18px] h-[18px] inline-flex items-center justify-center bg-verified text-white rounded-full text-[11px] font-extrabold" aria-label="Verified">✓</span>
+            </div>
+            <div class="text-gold text-[15px] tracking-[1px] whitespace-nowrap" aria-label="5 out of 5 stars">★★★★★</div>
+          </div>
+          <p class="text-[15px] text-[#1f1e1c] leading-[1.45]">
+            “Super easy, just make sure you actually finish the steps inside the partner apps”
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Quick Questions Section -->
+    <section class="mb-[48px]">
+      <h2 class="text-center text-[27px] font-extrabold tracking-[-0.025em] mb-[22px]">
+        Quick Questions
+      </h2>
+      <div class="border-t border-divider mb-[32px]">
+        <div class="py-[16px] border-b border-divider text-[15.5px] leading-[1.45]">
+          <strong class="font-bold">How long does it take?</strong> — Usually 10–15 minutes.
+        </div>
+        <div class="py-[16px] border-b border-divider text-[15.5px] leading-[1.45]">
+          <strong class="font-bold">Is this affiliated with Shein?</strong> — Independent reward program; sponsored deals required.
+        </div>
+      </div>
+
+      <!-- Second Full-Width CTA -->
+      <a
+        href="https://your-us-uk-ca-au-link.com"
+        class="geo-link inline-flex items-center justify-center gap-2 w-full bg-black text-white no-underline text-[18px] font-bold py-[20px] px-[28px] rounded-full cursor-pointer transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 active:scale-[0.98]"
+      >
+        Start My Haul Credit &rarr;
+      </a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-[32px] text-center text-[12px] text-muted leading-[1.6]">
+      <p>&copy; 2026 shndeals.us • Independent Rewards Promotion</p>
+      <p>Not affiliated with or endorsed by SHEIN. Sponsored deals required to claim rewards.</p>
+    </footer>
+  </main>
+
+  <!-- Discreet Floating Geo-Preview Bar (For Testing Only — Remove before live deployment if desired) -->
+  <div id="preview-bar" class="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2">
+    <div id="preview-panel" class="bg-ink/95 backdrop-blur-md text-white rounded-2xl shadow-xl border border-white/10 p-3 text-xs flex items-center gap-2.5">
+      <div class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-semibold text-white/90">Geo Preview:</span>
+      </div>
+      <select
+        id="region-sim"
+        aria-label="Simulate visitor country"
+        class="bg-white/10 hover:bg-white/15 text-white text-xs font-medium rounded-lg px-2.5 py-1.5 border border-white/15 focus:outline-none focus:ring-2 focus:ring-pink-soft cursor-pointer"
+      >
+        <option value="AUTO" class="text-ink">Auto-Detect</option>
+        <option value="US" class="text-ink">US (United States)</option>
+        <option value="GB" class="text-ink">UK (United Kingdom)</option>
+        <option value="CA" class="text-ink">CA (Canada)</option>
+        <option value="AU" class="text-ink">AU (Australia)</option>
+        <option value="OTHER" class="text-ink">Other Country</option>
+      </select>
     </div>
   </div>
 
-  <div class="wrap">
-    <!-- HERO -->
-    <header>
-      <h1 id="promoHeader">Complete Deals & Unlock Direct Cash 👇🏻</h1>
-      <div class="timer"><span class="tag">Active Session</span> <span id="timer">24:00:00</span></div>
-    </header>
-
-    <!-- MAIN OFFER BLOCK -->
-    <section class="offer" id="mainOffer">
-      <div class="logo-container" id="promoLogo">
-        <svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
-        <span>DEALS</span>
-      </div>
-      <div>
-        <p class="title" id="promoTitle">Deals Reward Hub</p>
-        <p class="blurb" id="promoBlurb">The more deals you finish, the higher payout tiers you unlock!</p>
-      </div>
-      <a href="#" class="cta" id="promoCTA" onclick="routeOffer();return false;">Start Complete Deals</a>
-    </section>
-
-    <!-- SHEIN PAYOUT TABLE (US/UK/CA/AU/NP only — hidden unless body.theme-shein) -->
-    <section class="shein-payout-card" id="sheinPayoutCard">
-      <h2>How Much You Get</h2>
-      <p class="shein-payout-sub">After you complete the deals</p>
-      <table class="shein-tier-table" aria-label="Shein gift card amounts by deals completed">
-        <thead>
-          <tr>
-            <th>Deals</th>
-            <th>Shein Card</th>
-          </tr>
-        </thead>
-        <tbody id="sheinTierBody">
-          <tr><td>2</td><td class="shein-tier-amt">$5</td></tr>
-          <tr><td>5</td><td class="shein-tier-amt">$100</td></tr>
-          <tr><td>10</td><td class="shein-tier-amt">$250</td></tr>
-          <tr><td>15</td><td class="shein-tier-amt">$500</td></tr>
-          <tr><td>20</td><td class="shein-tier-amt">$750</td></tr>
-          <tr class="is-top"><td>25</td><td class="shein-tier-amt">$1,000</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- HOW IT WORKS -->
-    <section class="how">
-      <h2 id="howItWorksHeader">How Tier Unlocks Work</h2>
-      <div class="steps" id="stepsContainer">
-        <div class="step">
-          <div class="ico" id="step1Icon">🎯</div>
-          <div>
-            <h3 id="step1Title">1. Access Deals Dashboard</h3>
-            <p id="step1Desc">Click start to view free local tasks, surveys, and app trials tailored to your area.</p>
-          </div>
+  <!-- Clean Toast Notification for Previewing Link Routing -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[400px] bg-ink text-white rounded-2xl shadow-2xl border border-white/10 p-4 transition-all duration-300 opacity-0 -translate-y-4 pointer-events-none"
+  >
+    <div class="flex items-start justify-between gap-3">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2">
+          <span id="toast-pill" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-pink-soft text-ink">Tier 1 Route</span>
+          <span id="toast-tier" class="text-[11px] text-white/70 font-medium">$250 Credit</span>
         </div>
-        <div class="step">
-          <div class="ico" id="step2Icon">⚡</div>
-          <div>
-            <h3 id="step2Title">2. Complete Required Deals</h3>
-            <p id="step2Desc">Finish deals in a single session so progress logs automatically into your account.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="ico" id="step3Icon">🔥</div>
-          <div>
-            <h3 id="step3Title">3. Multiply Your Payout</h3>
-            <p id="step3Desc">Unlock higher reward levels as you stack completed deals!</p>
-          </div>
-        </div>
+        <p class="text-[13px] font-semibold leading-snug">Redirecting to:</p>
+        <p id="toast-url" class="text-[12px] text-pink-soft font-mono break-all"></p>
       </div>
-      
-      <!-- RESTRUCTURED REWARD VALUE BOX -->
-      <div class="value-badge" id="promoValueBox">
-        <div class="value-badge-title">Reward Tier Progression</div>
-        <div class="value-grid">
-          <div class="value-row"><span>2 Completed Deals</span><strong id="tier1Val">$80 Payout</strong></div>
-          <div class="value-row"><span>5 Completed Deals</span><strong id="tier2Val">$250 Payout</strong></div>
-          <div class="value-row"><span>25 Completed Deals</span><strong id="tier3Val">$1,000 Grand Tier</strong></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROOF SECTION -->
-    <section class="proof" id="proofSection">
-      <h2 id="promoSocialHeader">Live Verified Member Payouts</h2>
-      <div class="ticker-hint">💡 Double-tap feed to pause / resume scrolling</div>
-      <div id="proofInner">
-        <div class="vouch-ticker-viewport" id="vouchViewport">
-          <div class="vouch-ticker-track" id="vouchTrack"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPANDED FAQ SECTION -->
-    <section class="faq">
-      <h2 id="faqMainHeader">Frequently Asked Questions</h2>
-      <div id="faqContainer">
-        <details>
-          <summary>Do I need a credit card to participate?</summary>
-          <div class="details-content">
-            <span class="details-ans-main">No, a credit card is not required.</span>
-            <span class="details-ans-sub">Most partner deals consist of free mobile app downloads, quick surveys, or free service sign-ups. Any optional deal requiring payment is clearly labeled.</span>
-          </div>
-        </details>
-
-        <details>
-          <summary>Are there any hidden fees or costs?</summary>
-          <div class="details-content">
-            <span class="details-ans-main">100% Free to join and complete.</span>
-            <span class="details-ans-sub">You will never be asked to pay to cash out your earned rewards. Our brand partners sponsor these payouts for your participation.</span>
-          </div>
-        </details>
-
-        <details>
-          <summary>How do I receive my gift card or direct cash?</summary>
-          <div class="details-content">
-            <span class="details-ans-main">Rewards are delivered digitally.</span>
-            <span class="details-ans-sub">Gift card claim codes are sent directly to the email address registered during your sign-up, while cash payouts are transferred directly to your designated PayPal account.</span>
-          </div>
-        </details>
-
-        <details>
-          <summary>Why do I need to complete deals?</summary>
-          <div class="details-content">
-            <span class="details-ans-main">Sponsors subsidize the cash reward pools.</span>
-            <span class="details-ans-sub">When you test new apps or complete partner tasks, sponsors pay a fee. We share this budget directly with you as cash and gift card payouts.</span>
-          </div>
-        </details>
-
-        <details id="faqDealsTier">
-          <summary>Why do more deals equal bigger payouts?</summary>
-          <div class="details-content">
-            <span class="details-ans-main">Higher engagement unlocks higher budget tiers.</span>
-            <span class="details-ans-sub" id="faqTierText">Completing 2 deals triggers base rewards ($80), while completing up to 25 deals triggers our highest tier ($1,000).</span>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <div class="rating" id="ratingText">⭐️ 4.9/5 • 2180 members unlocked payouts this week</div>
-    <p class="foot">©2026 shndeals.com</p>
+      <button
+        id="toast-close"
+        type="button"
+        class="text-white/60 hover:text-white text-sm font-bold px-1.5 py-0.5 rounded-lg"
+        aria-label="Dismiss notification"
+      >
+        ✕
+      </button>
+    </div>
   </div>
 
-<script>
-  /* --- TARGET OFFER LINKS --- */
-  const LINK_SHEIN = "https://trksy.org/aff_c?offer_id=1836&aff_id=22290"; 
-  const LINK_TESTSTAR_CPI = "https://taprkr.com/r/eyJ0IjoicGxheWZ1bC1yZXdhcmRzLXJldnNoYXJlIiwidGlkIjoiMGNjZjgzZDA5ZTM2MDY1MTEyZjYiLCJ0cyI6MTc5NDQxMzkyOTAxMn0";
-  const LINK_TESTERHELD_CPI = "https://taprkr.com/r/eyJ0IjoicGxheWZ1bC1yZXdhcmRzLXJldnNoYXJlIiwidGlkIjoiMGNjZjgzZDA5ZTM2MDY1MTEyZjYiLCJ0cyI6MTc5NDQxMzkyOTAxMn0";
-  const LINK_CPAGRIP_SMARTLINK = "https://playabledownloads.com/1906946"; 
+  <script>
+    // ==========================================
+    // CONFIGURE YOUR TWO OFFER LINKS HERE
+    // ==========================================
+    const TIER1_LINK = "https://your-us-uk-ca-au-link.com";     // US, UK, CA, AU visitors
+    const OTHER_LINK = "https://your-other-countries-link.com"; // All other countries
 
-  /* --- TARGET GEO GROUPS --- */
-  const SHEIN_COUNTRIES = ["US", "GB", "UK", "AU", "CA", "NP"];
-  const TESTSTAR_COUNTRIES = ["FR", "BE", "NL", "SE", "DK", "FI", "LU", "IS", "NO", "IE"];
-  const TESTERHELD_DACH_COUNTRIES = ["DE", "CH", "AT"];
-  const EURO_COUNTRIES = ["FR", "BE", "NL", "FI", "LU", "IE", "SE", "DK", "NO", "IS"];
-  const POUND_COUNTRIES = ["GB", "UK"];
+    // Countries routed to TIER1_LINK (ISO 2-letter codes: GB = United Kingdom)
+    const TIER1_COUNTRIES = ["US", "GB", "CA", "AU"];
 
-  const SHEIN_TIERS = {
-    USD: [
-      { deals: 2, amount: 5 },
-      { deals: 5, amount: 100 },
-      { deals: 10, amount: 250 },
-      { deals: 15, amount: 500 },
-      { deals: 20, amount: 750 },
-      { deals: 25, amount: 1000 }
-    ],
-    GBP: [
-      { deals: 2, amount: 5 },
-      { deals: 5, amount: 75 },
-      { deals: 10, amount: 200 },
-      { deals: 15, amount: 400 },
-      { deals: 20, amount: 600 },
-      { deals: 25, amount: 800 }
-    ]
-  };
+    const BADGE_LABELS = {
+      US: "US Members Only • Updated Today",
+      GB: "UK Members Only • Updated Today",
+      CA: "CA Members Only • Updated Today",
+      AU: "AU Members Only • Updated Today"
+    };
 
-  let targetAffiliateLink = LINK_CPAGRIP_SMARTLINK;
-  let currencySym = "$"; // Default currency
+    // State
+    let detectedCountry = "";
+    let activeCountry = "";
+    let resolvedUrl = OTHER_LINK;
+    let selectedTier = "$250 Credit";
+    let toastTimer = null;
 
-  function getCurrencySymbol(countryCode) {
-    if (POUND_COUNTRIES.includes(countryCode)) return "£";
-    if (EURO_COUNTRIES.includes(countryCode)) return "€";
-    return "$";
-  }
+    // Elements
+    const badgeEl = document.getElementById("geo-badge");
+    const regionSelect = document.getElementById("region-sim");
+    const geoLinks = document.querySelectorAll(".geo-link");
+    const tierCards = document.querySelectorAll(".tier-card");
+    const toastEl = document.getElementById("toast");
+    const toastPill = document.getElementById("toast-pill");
+    const toastTier = document.getElementById("toast-tier");
+    const toastUrl = document.getElementById("toast-url");
+    const toastClose = document.getElementById("toast-close");
 
-  function getDachCurrency(countryCode) {
-    if (countryCode === "CH") return "CHF ";
-    return "€";
-  }
+    // Interactive Tier Card Selection
+    tierCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        tierCards.forEach((c) => {
+          c.classList.remove("active", "border-pink-border");
+          c.classList.add("border-transparent");
+        });
+        card.classList.add("active", "border-pink-border");
+        card.classList.remove("border-transparent");
+        selectedTier = card.getAttribute("data-tier") || "$250 Credit";
+      });
+    });
 
-  function getSheinTiers(sym) {
-    return sym === "£" ? SHEIN_TIERS.GBP : SHEIN_TIERS.USD;
-  }
+    // Apply Geo State to UI and Links
+    function applyRegion(countryCode) {
+      activeCountry = (countryCode || "").toUpperCase();
+      const isTier1 = TIER1_COUNTRIES.includes(activeCountry);
+      resolvedUrl = isTier1 ? TIER1_LINK : OTHER_LINK;
 
-  function formatSheinAmount(sym, amount) {
-    return sym + amount.toLocaleString("en-US");
-  }
-
-  function formatVouches(items, symbol) {
-    return items.map(item => ({
-      ...item,
-      payout: item.payout.replace(/[\$£€]/g, symbol),
-      text: item.text.replace(/[\$£€]/g, symbol)
-    }));
-  }
-
-  const rawSheinVouches = [
-    { name: "Mia C.", payout: "$80 Claimed", text: "completed 2 quick deals and got my $80 code straight to email", tag: "2 Deals Completed", time: "4 seconds ago" },
-    { name: "Jessica R.", payout: "$80 Claimed", text: "just finished 2 short deals. paid for my summer tops cart instantly", tag: "2 Deals Completed", time: "18 seconds ago" },
-    { name: "Samantha P.", payout: "$250 Claimed", text: "finished 5 deals total. cleared out my entire shein cart tonight lol", tag: "5 Deals Completed", time: "2 minutes ago" },
-    { name: "Olivia G.", payout: "$1,000 Claimed", text: "finished all 25 deals. took patience but 1k code unlocked!", tag: "25 Deals Completed", time: "56 minutes ago" }
-  ];
-
-  const rawCpaGripVouches = [
-    { name: "Daniel K.", payout: "+$80.00 Tier", text: "completed 2 fast deals from the list. instant confirmation!", tag: "2 Deals Cleared", time: "6 seconds ago" },
-    { name: "Chris M.", payout: "+$150.00 Tier", text: "did 3 free app downloads. reward credited right away", tag: "3 Deals Cleared", time: "24 seconds ago" },
-    { name: "Sarah L.", payout: "+$250.00 Tier", text: "stacked 5 deals together over 20 mins. payout verified", tag: "5 Deals Cleared", time: "3 minutes ago" },
-    { name: "Jason R.", payout: "+$1,000.00 Tier", text: "cleared all available deals! big tier payout unlocked", tag: "25 Deals Cleared", time: "41 minutes ago" }
-  ];
-
-  async function initGeoEngine() {
-    try {
-      const response = await fetch('https://ipapi.co/json/');
-      if (!response.ok) throw new Error("GeoIP API error");
-      const data = await response.json();
-      const countryCode = data && data.country_code ? data.country_code.toUpperCase() : "US";
-
-      // Detect & set localized currency symbol (£, €, CHF, or $)
-      currencySym = TESTERHELD_DACH_COUNTRIES.includes(countryCode)
-        ? getDachCurrency(countryCode)
-        : getCurrencySymbol(countryCode);
-
-      // 1) Target Shein Countries (US, GB/UK, AU, CA, NP)
-      if (SHEIN_COUNTRIES.includes(countryCode)) {
-        targetAffiliateLink = LINK_SHEIN;
-        applySheinLayoutEngine(currencySym);
-        renderScrollingVouches(formatVouches(rawSheinVouches, currencySym));
-      } 
-      // 2) Target Teststar Countries (FR, BE, NL, SE, DK, FI, LU, IS, NO, IE)
-      else if (TESTSTAR_COUNTRIES.includes(countryCode)) {
-        targetAffiliateLink = LINK_TESTSTAR_CPI;
-        applyTeststarLayoutEngine(currencySym);
-        renderScrollingVouches(formatVouches(rawCpaGripVouches, currencySym));
-        
-        showGeoModal(
-          "REGION NOTICE 📍",
-          "SHEIN Offer Not Available", 
-          `SHEIN promotional deals are currently unavailable in your country.<br><br>However, you can complete quick mobile app trials, play games, and enter your email to claim direct cash rewards to your PayPal account! 💸`
-        );
+      if (isTier1 && BADGE_LABELS[activeCountry]) {
+        badgeEl.textContent = BADGE_LABELS[activeCountry];
+      } else if (activeCountry) {
+        badgeEl.textContent = "International Members • Updated Today";
+      } else {
+        badgeEl.textContent = "US Members Only • Updated Today";
       }
-      // 3) TesterHeld CPI — DACH (DE, CH, AT)
-      else if (TESTERHELD_DACH_COUNTRIES.includes(countryCode)) {
-        targetAffiliateLink = LINK_TESTERHELD_CPI;
-        applyTesterHeldLayoutEngine(currencySym);
-        renderScrollingVouches(formatVouches(rawCpaGripVouches, currencySym));
 
-        showGeoModal(
-          "REGION NOTICE 📍",
-          "SHEIN Offer Not Available",
-          `SHEIN promotional deals are currently unavailable in your country.<br><br>However, you can complete quick mobile app trials, play games, and enter your email to claim direct cash rewards to your PayPal account! 💸`
-        );
-      }
-      // 4) ALL OTHER COUNTRIES (ROW) -> CPAGRIP SMARTLINK
-      else {
-        targetAffiliateLink = LINK_CPAGRIP_SMARTLINK;
-        applyCpaGripLayoutEngine(currencySym);
-        renderScrollingVouches(formatVouches(rawCpaGripVouches, currencySym));
-        
-        showGeoModal(
-          "REGION NOTICE 📍",
-          "SHEIN Offer Not Available", 
-          `SHEIN promotional deals are currently unavailable in your country.<br><br>However, you can complete quick mobile app trials, play games, and enter your email to claim direct cash rewards to your PayPal account! 💸`
-        );
-      }
-    } catch (error) {
-      // Fallback on error
-      targetAffiliateLink = LINK_CPAGRIP_SMARTLINK;
-      applyCpaGripLayoutEngine("$");
-      renderScrollingVouches(formatVouches(rawCpaGripVouches, "$"));
-    } finally {
-      document.body.classList.add('loaded');
-      initTickerDoubleTapControls();
+      geoLinks.forEach((btn) => {
+        btn.setAttribute("href", resolvedUrl);
+      });
     }
-  }
 
-  /* SHEIN LAYOUT ENGINE */
-  function applySheinLayoutEngine(sym) {
-    document.body.classList.add('theme-shein');
-    document.title = `Claim Your Shein Gift Card Below (${sym})`;
-
-    document.getElementById("promoHeader").textContent = "Claim Your Shein Gift Card Below 👇🏻";
-
-    const logo = document.getElementById("promoLogo");
-    logo.innerHTML = `SHEIN`;
-
-    document.getElementById("promoTitle").textContent = "Shein Gift Card";
-    document.getElementById("promoBlurb").textContent = "Enter your email, Complete quick deals & Earn giftcard!";
-    document.getElementById("promoCTA").textContent = "Start Now";
-
-    document.getElementById("howItWorksHeader").textContent = "How it works";
-    document.getElementById("stepsContainer").innerHTML = `
-      <div class="step"><div class="ico">✉️</div><div><h3>1. Sign up with your email</h3><p>Create your account so we can track your progress and deliver your rewards.</p></div></div>
-      <div class="step"><div class="ico">📝</div><div><h3>2. Complete quick deals</h3><p>Finish simple partner offers (surveys, app installs, or casual tasks) to qualify.</p></div></div>
-      <div class="step"><div class="ico">🎁</div><div><h3>3. Get your reward</h3><p>Once verified, your code is processed. Done and dusted!</p></div></div>
-    `;
-
-    updateTierLabels(sym);
-    localizeSheinPayoutTable(sym);
-    const sheinTiers = getSheinTiers(sym);
-    const sheinBase = formatSheinAmount(sym, sheinTiers[0].amount);
-    const sheinTop = formatSheinAmount(sym, sheinTiers[sheinTiers.length - 1].amount);
-    document.getElementById("faqTierText").textContent = `Completing 2 deals triggers base rewards (${sheinBase}), while completing up to 25 deals triggers our highest tier (${sheinTop}).`;
-    document.getElementById("promoSocialHeader").textContent = "Live Verified Rewards";
-    document.getElementById("ratingText").textContent = "⭐️ 4.9/5 • 18,410 people claimed rewards this week";
-  }
-
-  /* TESTSTAR CPI LAYOUT ENGINE */
-  function applyTeststarLayoutEngine(sym) {
-    document.body.classList.add('theme-teststar');
-    document.title = "Teststar - Play Games, Test Apps & Earn Direct Cash";
-
-    document.getElementById("promoHeader").textContent = "Play Mobile Games & Earn Real Cash Rewards 👇🏻";
-
-    const logo = document.getElementById("promoLogo");
-    logo.innerHTML = `
-      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-      <span>TESTSTAR</span>
-    `;
-
-    document.getElementById("promoTitle").textContent = "Teststar Game & App Rewards";
-    document.getElementById("promoBlurb").textContent = "Play featured games, reach levels & cash out real money straight to PayPal!";
-    document.getElementById("promoCTA").textContent = "Start Earning Cash Now";
-
-    document.getElementById("howItWorksHeader").textContent = "How To Start Earning";
-    document.getElementById("stepsContainer").innerHTML = `
-      <div class="step"><div class="ico">📱</div><div><h3>1. Select Your Tasks</h3><p>Choose from quick game trials or simple online tasks in your active user dashboard.</p></div></div>
-      <div class="step"><div class="ico">🎮</div><div><h3>2. Complete Easy Deals</h3><p>Finish your selected deals in a single sitting so tracking logs your progress.</p></div></div>
-      <div class="step"><div class="ico">💸</div><div><h3>3. Instant PayPal Transfer</h3><p>Claim identical cash tiers! Complete 2 deals (${sym}80) up to 25 deals (${sym}1,000) directly to PayPal.</p></div></div>
-    `;
-
-    updateTierLabels(sym);
-    document.getElementById("faqTierText").textContent = `Completing 2 deals triggers base rewards (${sym}80), while completing up to 25 deals triggers our highest tier (${sym}1,000).`;
-    document.getElementById("promoSocialHeader").textContent = "Live Verified Cash Payouts";
-    document.getElementById("ratingText").textContent = "⭐️ 4.9/5 • 19,290 players earned cash rewards this week";
-  }
-
-  /* TESTERHELD CPI LAYOUT ENGINE — DE / CH / AT */
-  function applyTesterHeldLayoutEngine(sym) {
-    document.body.classList.add('theme-teststar', 'theme-testerheld');
-    document.title = "TesterHeld - Spiele Games, teste Apps & verdiene Cash";
-
-    document.getElementById("promoHeader").textContent = "Spiele Mobile Games & verdiene echtes Geld 👇🏻";
-
-    const logo = document.getElementById("promoLogo");
-    logo.innerHTML = `
-      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-      <span>TESTERHELD</span>
-    `;
-
-    document.getElementById("promoTitle").textContent = "TesterHeld Game & App Rewards";
-    document.getElementById("promoBlurb").textContent = "Spiele Featured Games, erreiche Level & zahle echtes Geld direkt auf PayPal aus!";
-    document.getElementById("promoCTA").textContent = "Jetzt Cash verdienen";
-
-    document.getElementById("howItWorksHeader").textContent = "So startest du";
-    document.getElementById("stepsContainer").innerHTML = `
-      <div class="step"><div class="ico">📱</div><div><h3>1. Aufgaben wählen</h3><p>Wähle schnelle Game-Tests oder einfache Online-Aufgaben in deinem Dashboard.</p></div></div>
-      <div class="step"><div class="ico">🎮</div><div><h3>2. Deals abschließen</h3><p>Schließe die gewählten Deals in einem Durchgang ab, damit das Tracking greift.</p></div></div>
-      <div class="step"><div class="ico">💸</div><div><h3>3. PayPal-Auszahlung</h3><p>Gleiche Cash-Tiers! 2 Deals (${sym}80) bis 25 Deals (${sym}1.000) direkt auf PayPal.</p></div></div>
-    `;
-
-    document.getElementById("tier1Val").textContent = `${sym}80 Auszahlung`;
-    document.getElementById("tier2Val").textContent = `${sym}250 Auszahlung`;
-    document.getElementById("tier3Val").textContent = `${sym}1.000 Top-Tier`;
-    document.getElementById("faqTierText").textContent = `2 Deals schalten die Basis (${sym}80) frei, bis zu 25 Deals das Top-Tier (${sym}1.000).`;
-    document.getElementById("promoSocialHeader").textContent = "Live verifizierte Auszahlungen";
-    document.getElementById("ratingText").textContent = "⭐️ 4.9/5 • 19.290 Spieler haben diese Woche Cash verdient";
-  }
-
-  /* CPAGRIP SMARTLINK LAYOUT ENGINE */
-  function applyCpaGripLayoutEngine(sym) {
-    updateTierLabels(sym);
-    document.getElementById("faqTierText").textContent = `Completing 2 deals triggers base rewards (${sym}80), while completing up to 25 deals triggers our highest tier (${sym}1,000).`;
-  }
-
-  function updateTierLabels(sym) {
-    document.getElementById("tier1Val").textContent = `${sym}80 Payout`;
-    document.getElementById("tier2Val").textContent = `${sym}250 Payout`;
-    document.getElementById("tier3Val").textContent = `${sym}1,000 Grand Tier`;
-  }
-
-  function localizeSheinPayoutTable(sym) {
-    const tiers = getSheinTiers(sym);
-    document.querySelectorAll("#sheinTierBody tr").forEach((tr, i) => {
-      const t = tiers[i];
-      if (!t) return;
-      tr.cells[0].textContent = t.deals;
-      const amt = tr.querySelector(".shein-tier-amt");
-      if (amt) amt.textContent = formatSheinAmount(sym, t.amount);
-    });
-  }
-
-  function renderScrollingVouches(items) {
-    const track = document.getElementById("vouchTrack");
-    if(!track) return;
-    const singleGroupHTML = items.map(item => `
-      <div class="vouch-card">
-        <div class="vouch-top"><span class="vouch-user">${item.name}</span><span class="vouch-payout">${item.payout}</span></div>
-        <p class="vouch-text">"${item.text}"</p>
-        <div class="vouch-meta"><span class="vouch-tag">${item.tag}</span><span class="vouch-time">${item.time}</span></div>
-      </div>
-    `).join('');
-    track.innerHTML = `<div class="vouch-group">${singleGroupHTML}</div><div class="vouch-group" aria-hidden="true">${singleGroupHTML}</div>`;
-  }
-
-  /* DOUBLE TAP TO PAUSE / UNPAUSE TICKER (Prevents accidental touch-stopping while scrolling) */
-  function initTickerDoubleTapControls() {
-    const viewport = document.getElementById("vouchViewport");
-    const track = document.getElementById("vouchTrack");
-    if(!viewport || !track) return;
-
-    let lastTap = 0;
-    viewport.addEventListener('touchend', function(e) {
-      const currentTime = new Date().getTime();
-      const tapLength = currentTime - lastTap;
-      if (tapLength < 300 && tapLength > 0) {
-        track.classList.toggle('paused');
-        e.preventDefault();
+    // Detect Visitor Country via Geo API (with fallback)
+    async function detectCountry() {
+      let code = "";
+      try {
+        const res = await fetch("https://get.geojs.io/v1/ip/country.json");
+        if (res.ok) {
+          const data = await res.json();
+          code = (data.country || "").toUpperCase();
+        }
+      } catch (e) {
+        try {
+          const res2 = await fetch("https://api.country.is/");
+          if (res2.ok) {
+            const data2 = await res2.json();
+            code = (data2.country || "").toUpperCase();
+          }
+        } catch (err) {
+          code = "";
+        }
       }
-      lastTap = currentTime;
+      detectedCountry = code;
+      if (regionSelect.value === "AUTO") {
+        applyRegion(detectedCountry);
+      }
+    }
+
+    // Show Toast Notification
+    function showToast() {
+      const isTier1 = TIER1_COUNTRIES.includes(activeCountry);
+      toastPill.textContent = isTier1
+        ? `Tier 1 Route (${activeCountry})`
+        : `Other Country Route${activeCountry && activeCountry !== "OTHER" ? ` (${activeCountry})` : ""}`;
+      toastTier.textContent = selectedTier;
+      toastUrl.textContent = resolvedUrl;
+
+      toastEl.classList.remove("opacity-0", "-translate-y-4", "pointer-events-none");
+      toastEl.classList.add("opacity-100", "translate-y-0", "pointer-events-auto");
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 4000);
+    }
+
+    function hideToast() {
+      toastEl.classList.add("opacity-0", "-translate-y-4", "pointer-events-none");
+      toastEl.classList.remove("opacity-100", "translate-y-0", "pointer-events-auto");
+    }
+
+    toastClose.addEventListener("click", hideToast);
+
+    // Handle Preview Region Switcher
+    regionSelect.addEventListener("change", (e) => {
+      const val = e.target.value;
+      if (val === "AUTO") {
+        applyRegion(detectedCountry);
+      } else {
+        applyRegion(val);
+      }
     });
 
-    viewport.addEventListener('dblclick', function() {
-      track.classList.toggle('paused');
+    // Initialize Geo Detection
+    const geoPromise = detectCountry();
+
+    // Handle CTA Clicks (Shows toast in preview so you can verify the exact link)
+    geoLinks.forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        e.preventDefault();
+        if (regionSelect.value === "AUTO") {
+          await geoPromise;
+        }
+        showToast();
+      });
     });
-  }
-
-  function showGeoModal(badgeText, title, htmlText) {
-    document.getElementById("modalBadge").textContent = badgeText;
-    document.getElementById("modalTitle").textContent = title;
-    document.getElementById("modalText").innerHTML = htmlText;
-    document.getElementById("geoModal").classList.add("show");
-  }
-
-  function closeGeoModal() { document.getElementById("geoModal").classList.remove("show"); }
-
-  function routeOffer(){
-    window.open(targetAffiliateLink, "_blank", "noopener,noreferrer");
-  }
-
-  (function(){
-    const el = document.getElementById('timer');
-    let t = 24*60*60;
-    setInterval(()=>{
-      const h = String(Math.floor(t/3600)).padStart(2,'0');
-      const m = String(Math.floor((t%3600)/60)).padStart(2,'0');
-      const s = String(t%60).padStart(2,'0');
-      if(el) el.textContent = `${h}:${m}:${s}`;
-      t = (t-1+86400)%86400;
-    },1000);
-  })();
-
-  window.addEventListener('DOMContentLoaded',()=>{
-    initGeoEngine();
-    requestAnimationFrame(()=> document.getElementById('mainOffer').classList.add('reveal'));
-  });
-</script>
+  </script>
 </body>
 </html>
